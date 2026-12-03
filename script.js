@@ -668,3 +668,51 @@
     if (currentView === "reminders" || currentView === "dashboard") renderAll();
   }, 15000);
 })();
+
+// --- Export Leads to Excel (.csv) ---
+function escapeCsvCell(value) {
+  const text = String(value ?? "");
+  const safeText = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  return `"${safeText.replace(/"/g, '""')}"`;
+}
+
+function downloadLeadsAsExcel(leads) {
+  if (!Array.isArray(leads) || leads.length === 0) {
+    alert("Download karne ke liye koi lead maujood nahi hai.");
+    return;
+  }
+
+  const headers = ["ID", "Name / Company", "Phone", "Status", "Follow-up", "Notes"];
+  const rows = leads.map((lead) => [
+    lead.id ?? "",
+    lead.name ?? lead.company ?? "",
+    lead.phone ?? "",
+    lead.status ?? "",
+    lead.followUp ?? lead.reminder ?? "",
+    lead.notes ?? ""
+  ]);
+
+  const csvData =
+    "\uFEFF" +
+    [headers, ...rows]
+      .map((row) => row.map(escapeCsvCell).join(","))
+      .join("\r\n");
+
+  const blob = new Blob([csvData], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const today = new Date().toISOString().slice(0, 10);
+
+  a.href = url;
+  a.download = `dispatch-leads-${today}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("exportExcelBtn")?.addEventListener("click", () => {
+  // Agar aapki LocalStorage key ka naam kuch aur hai to yahan replace karein
+  const savedLeads = JSON.parse(localStorage.getItem("dispatch_leads") || "[]");
+  downloadLeadsAsExcel(savedLeads);
+});
