@@ -782,3 +782,25 @@ document.getElementById("exportExcelBtn")?.addEventListener("click", () => {
   const savedLeads = JSON.parse(localStorage.getItem("dispatch_leads") || "[]");
   downloadLeadsAsExcel(savedLeads);
 });
+
+// --- Timestamped Note Helper ([YYYY-MM-DD HH:MM] Note text) ---
+function formatNoteTimestamp(dateObj = new Date()) {
+  const pad = (n) => String(n).padStart(2, "0");
+  const yyyy = dateObj.getFullYear();
+  const mm = pad(dateObj.getMonth() + 1);
+  const dd = pad(dateObj.getDate());
+  const hh = pad(dateObj.getHours());
+  const min = pad(dateObj.getMinutes());
+  return `${yyyy}-${mm}-${dd} ${hh}:${min}`;
+}
+
+function appendTimestampedNote(existingNotes, newNoteText, dateObj = new Date()) {
+  const cleanNote = String(newNoteText ?? "").trim();
+  if (!cleanNote) return String(existingNotes ?? "");
+
+  const stampedEntry = `[${formatNoteTimestamp(dateObj)}] ${cleanNote}`;
+  const current = String(existingNotes ?? "").trim();
+  return current ? `${current}\n${stampedEntry}` : stampedEntry;
+}
+
+window.appendTimestampedNote = appendTimestampedNote;
