@@ -377,5 +377,8 @@
   </div>
 
   <script src="script.js"></script>
+
+<button id="exportExcelBtn" type="button">Export to Excel</button>
 </body>
 </html>
+
