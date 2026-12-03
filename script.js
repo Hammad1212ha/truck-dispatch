@@ -1,4 +1,4 @@
-﻿(() => {
+(() => {
   "use strict";
 
   const STORAGE_KEY = "dispatchflow_crm_data_v1";
@@ -667,6 +667,72 @@
     checkDueReminders();
     if (currentView === "reminders" || currentView === "dashboard") renderAll();
   }, 15000);
+
+
+// ---------- EXCEL_EXPORT_FEATURE ----------
+const exportExcelBtn = document.getElementById("exportExcelBtn");
+
+if (exportExcelBtn) {
+    exportExcelBtn.addEventListener("click", () => {
+
+        if (typeof XLSX === "undefined") {
+            alert("Excel library not loaded. Check your internet connection.");
+            return;
+        }
+
+        const leads = appData.leads || [];
+        const reminders = appData.reminders || [];
+
+        if (leads.length === 0) {
+            alert("No leads available to export.");
+            return;
+        }
+
+        const leadRows = leads.map(lead => ({
+            "Driver Name": lead.driverName || "",
+            "Phone Number": lead.phoneNumber || "",
+            "Company Name": lead.companyName || "",
+            "MC Number": lead.mcNumber || "",
+            "Truck Type": lead.truckType || "",
+            "Status": lead.status || "",
+            "State": lead.state || "",
+            "ZIP Code": lead.zip || "",
+            "Comments": lead.notes || "",
+            "Date Added": lead.createdAt || "",
+            "Last Updated": lead.updatedAt || ""
+        }));
+
+        const reminderRows = reminders.map(rem => {
+            const lead = leads.find(l => l.id === rem.leadId);
+
+            return {
+                "Driver Name": lead?.driverName || "",
+                "Company": lead?.companyName || "",
+                "Phone": lead?.phoneNumber || "",
+                "MC Number": lead?.mcNumber || "",
+                "Follow-up Date": rem.dueDateTime || "",
+                "Reminder Note": rem.note || "",
+                "Completed": rem.completed ? "Yes" : "No"
+            };
+        });
+
+        const workbook = XLSX.utils.book_new();
+
+        const leadSheet = XLSX.utils.json_to_sheet(leadRows);
+        const reminderSheet = XLSX.utils.json_to_sheet(reminderRows);
+
+        XLSX.utils.book_append_sheet(workbook, leadSheet, "All Leads");
+        XLSX.utils.book_append_sheet(workbook, reminderSheet, "Reminders");
+
+        const today = new Date().toISOString().slice(0, 10);
+
+        XLSX.writeFile(
+            workbook,
+            "DispatchFlow-Leads-" + today + ".xlsx"
+        );
+    });
+}
+// ---------- END EXCEL_EXPORT_FEATURE ----------
 })();
 
 // --- Export Leads to Excel (.csv) ---
