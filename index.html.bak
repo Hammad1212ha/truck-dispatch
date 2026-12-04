@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<div id="excelExportBar" style="padding:12px 20px;display:flex;justify-content:flex-end;"><button id="exportExcelBtn" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Export to Excel</button></div>
+
   <div class="app-shell">
     <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
@@ -376,9 +378,11 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
 
-<button id="exportExcelBtn" type="button">Export to Excel</button>
+
 </body>
 </html>
+
 

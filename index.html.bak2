@@ -1,4 +1,8 @@
+﻿<<<<<<< HEAD
+﻿<!DOCTYPE html>
+=======
 <!DOCTYPE html>
+>>>>>>> b07beee (Add Excel export feature)
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -7,6 +11,11 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+<<<<<<< HEAD
+<div id="excelExportBar" style="padding:12px 20px;display:flex;justify-content:flex-end;"><button id="exportExcelBtn" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #2563eb;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;">Export to Excel</button></div>
+
+=======
+>>>>>>> b07beee (Add Excel export feature)
   <div class="app-shell">
     <div id="sidebarOverlay" class="sidebar-overlay"></div>
 
@@ -132,7 +141,7 @@
                 <input
                   type="text"
                   id="leadSearchInput"
-                  placeholder="Search by driver name, phone, company, or MC number..."
+                  placeholder="Search by driver name, phone, company, MC or DOT number..."
                 />
               </div>
               <div class="filter-box">
@@ -376,10 +385,22 @@
     </div>
   </div>
 
+<<<<<<< HEAD
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>
+
+
+=======
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="script.js"></script>
 
 <button id="exportExcelBtn" type="button">Export to Excel</button>
 </body>
 </html>
+
+>>>>>>> b07beee (Add Excel export feature)
 
