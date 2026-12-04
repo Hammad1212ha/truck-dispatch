@@ -121,18 +121,6 @@
     initialReminderFields.classList.toggle("hidden", !addInitialReminderCheck.checked);
   });
 
-  function toLocalDateTimeInput(value = new Date()) {
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "";
-    const local = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-    return local.toISOString().slice(0, 16);
-  }
-
-  function formatCommentDateTime(value) {
-    if (!value) return "";
-    const date = new Date(value);
-    return Number.isNaN(date.getTime()) ? "" : date.toLocaleString();
-  }
   function openAddLeadModal() {
     leadForm.reset();
     document.getElementById("leadId").value = "";
@@ -186,7 +174,7 @@
         appData.leads[index] = {
           ...appData.leads[index],
           driverName, phoneNumber, companyName, mcNumber,
-          truckType, status, state, zip, notes, notesDateTime,
+          truckType, status, state, zip, notes,
           updatedAt: new Date().toISOString()
         };
       }
@@ -195,7 +183,7 @@
       appData.leads.unshift({
         id: targetLeadId,
         driverName, phoneNumber, companyName, mcNumber,
-        truckType, status, state, zip, notes, notesDateTime,
+        truckType, status, state, zip, notes,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       });
@@ -548,9 +536,7 @@
           </td>
           <td><span class="status-badge ${badgeClass}">${escapeHtml(lead.status)}</span></td>
           <td>${reminderSummary}</td>
-          <td class="notes-cell">
-            ${lead.notes ? `<div>${escapeHtml(lead.notes)}</div><small style="display:block;margin-top:5px;color:#64748b;">Date: ${escapeHtml(formatCommentDateTime(lead.notesDateTime || lead.createdAt))}</small>` : "—"}
-          </td>
+          <td class="notes-cell">${escapeHtml(lead.notes || "—")}</td>
           <td class="text-right">
             <div class="table-actions">
               <button class="btn btn-sm btn-navy" onclick="window.dispatchApp.openReminders('${lead.id}')">Reminders</button>
